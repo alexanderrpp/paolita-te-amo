@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paolita 💖</title>
+  <style>
+    :root {
+      --rosa: #ffd9e6;
+      --azul: #2b7ef6;
+      --gris: #9aa0a6;
+    }
+    body {
+      background-color: var(--rosa);
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Solecitos decorativos */
+    .sun {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 30%, #fff8c6, #ffd54f);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    }
+    .sun::after {
+      content: "";
+      position: absolute;
+      inset: -30px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(255, 213, 79, 0.18) 0 12deg, transparent 12deg 24deg);
+    }
+    .s1 { top: 20px; left: 20px; transform: scale(0.8); }
+    .s2 { top: 30px; right: 40px; transform: scale(0.9); }
+    .s3 { bottom: 30px; left: 60px; transform: scale(0.7); }
+
+    /* Contenedor del mensaje */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: white;
+      padding: 34px 36px;
+      border-radius: 18px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+      max-width: 900px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d6336c;
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.5;
+      color: #333;
+      font-size: 16px;
+      white-space: pre-wrap;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      font-size: 16px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      color: white;
+    }
+
+    .yes { background-color: var(--azul); }
+    .no { background-color: var(--gris); }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 14px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <!-- Solecitos -->
+  <div class="sun s1"></div>
+  <div class="sun s2"></div>
+  <div class="sun s3"></div>
+
+  <!-- Tarjeta -->
+  <div class="card">
+    <h1>Paolita 💖</h1>
+    <p>
+      Paolita perdoname por mis idioteces, por lo irrespetuoso que fui, por lo tonto que soy, 
+      por lo impulsivo que soy, por lo orgulloso que soy. Perdón por todo eso, en especial 
+      perdón por no confiar en ti, por no saber olvidar y dejar ir al pasado, por aferrarme 
+      a eso y a todo lo malo, por no seguir avanzando y construir un presente y un futuro contigo.
+      Quiero que sepas que te amo, te adoro y te quiero. Sos la única mujer con la que quiero todo, 
+      sos mi rayito de sol, siempre me iluminas y me haces muy feliz. Quiero que sepas que sin ti 
+      no me siento completo, no me siento yo mismo, siento que me falta una parte. 
+      Es por eso que te quiero pedir algo, y quizás sea muy egoísta de mi parte pedirte esto, 
+      Paolita, pero... ¿Por favor me darías una última oportunidad? Una en donde yo mejoraré, 
+      dejaré de aferrarme al pasado y seguiré hacia adelante afrontando todos los problemas contigo 
+      de la mano, sin actitudes raras, sin orgullo, sin idioteces mías. Un yo más maduro. 
+      ¿Porfa me darías una oportunidad más?
+    </p>
+
+    <div class="buttons">
+      <button id="btnYes" class="yes">Sí 💙</button>
+      <button id="btnNo" class="no">No 💔</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const yes = document.getElementById("btnYes");
+    const no = document.getElementById("btnNo");
+    const result = document.getElementById("result");
+
+    yes.addEventListener("click", () => {
+      result.textContent = "Gracias por darme esta oportunidad, te amo y no te defraudaré 💖";
+      yes.disabled = true;
+      no.disabled = true;
+    });
+
+    no.addEventListener("click", () => {
+      result.textContent = ":(";
+      yes.disabled = true;
+      no.disabled = true;
+    });
+  </script>
+</body>
+</html>
